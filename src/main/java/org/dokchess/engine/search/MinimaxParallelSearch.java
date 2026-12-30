@@ -23,6 +23,8 @@ import org.dokchess.domain.Move;
 import org.dokchess.domain.Position;
 import rx.Observer;
 import rx.subjects.ReplaySubject;
+import rx.subjects.SerializedSubject;
+import rx.subjects.Subject;
 
 import java.util.Collection;
 import java.util.concurrent.ExecutorService;
@@ -37,7 +39,7 @@ public class MinimaxParallelSearch extends MinimaxAlgorithm implements Search {
 
     private ExecutorService executorService;
 
-    private ReplaySubject<RatedMove> currentSearchResults;
+    private Subject<RatedMove, RatedMove> currentSearchResults;
 
     public MinimaxParallelSearch() {
         int cores = Runtime.getRuntime().availableProcessors();
@@ -48,7 +50,9 @@ public class MinimaxParallelSearch extends MinimaxAlgorithm implements Search {
     public final void searchMove(Position position, Observer<Move> subject) {
         Collection<Move> legalMoves = chessRules.getLegalMoves(position);
         if (legalMoves.size() > 0) {
-            ReplaySubject<RatedMove> searchResults = ReplaySubject.create();
+            // The worker threads report concurrently, ReplaySubject is not thread-safe.
+            Subject<RatedMove, RatedMove> searchResults =
+                    new SerializedSubject<>(ReplaySubject.<RatedMove>create());
             currentSearchResults = searchResults;
 
             BestMoveReporter reporter = new BestMoveReporter(subject, legalMoves.size());
@@ -88,12 +92,12 @@ public class MinimaxParallelSearch extends MinimaxAlgorithm implements Search {
 
         private final Move move;
 
-        private final ReplaySubject<RatedMove> searchResults;
+        private final Subject<RatedMove, RatedMove> searchResults;
 
         private boolean computationFinished = false;
 
         RootMoveEvaluationTask(Position position, Move move,
-                               ReplaySubject<RatedMove> searchResults) {
+                               Subject<RatedMove, RatedMove> searchResults) {
             this.position = position;
             this.move = move;
             this.searchResults = searchResults;

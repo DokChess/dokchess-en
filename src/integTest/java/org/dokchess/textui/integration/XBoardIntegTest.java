@@ -26,12 +26,12 @@ import org.dokchess.textui.xboard.XBoard;
 import org.junit.Assert;
 import org.junit.Test;
 
-import java.io.Reader;
-import java.io.StringReader;
+import java.io.IOException;
+import java.io.PipedReader;
+import java.io.PipedWriter;
 import java.io.StringWriter;
-import java.util.concurrent.Executors;
-import java.util.concurrent.ScheduledExecutorService;
 import java.util.concurrent.TimeUnit;
+import java.util.regex.Pattern;
 
 /**
  * Start the XBoard-protocol incl. engine. Move and wait for an answer.
@@ -41,12 +41,11 @@ import java.util.concurrent.TimeUnit;
 public class XBoardIntegTest {
 
     @Test
-    public void letsStartToPlay() throws InterruptedException {
+    public void letsStartToPlay() throws IOException, InterruptedException {
 
-        String input = "xboard\nprotover 2\ne2e4\n";
         final StringWriter writer = new StringWriter();
 
-        XBoard xBoard = new XBoard();
+        final XBoard xBoard = new XBoard();
         xBoard.setOutput(writer);
         ChessRules rulez = new DefaultChessRules();
         Engine engine = new DefaultEngine(rulez);
@@ -54,32 +53,36 @@ public class XBoardIntegTest {
         xBoard.setEngine(engine);
         xBoard.setChessRules(rulez);
 
-        Reader eingabe = new StringReader(input);
-        xBoard.setInput(eingabe);
+        // The input stays open until the engine has answered,
+        // because the end of input cancels a running search.
+        PipedWriter gui = new PipedWriter();
+        xBoard.setInput(new PipedReader(gui));
 
-        xBoard.play();
-
-        final ScheduledExecutorService executor = Executors.newScheduledThreadPool(1);
-        executor.scheduleAtFixedRate(new Runnable() {
+        Thread game = new Thread(new Runnable() {
             @Override
             public void run() {
-
-                String text;
-                synchronized (writer) {
-                    text = writer.toString();
-                }
-                if (text.contains("move ")) {
-                    executor.shutdown();
-                }
+                xBoard.play();
             }
-        }, 3, 1, TimeUnit.SECONDS);
-        executor.awaitTermination(1, TimeUnit.MINUTES);
+        });
+        game.start();
 
-        String text;
-        synchronized (writer) {
-            text = writer.toString();
+        gui.write("xboard\nprotover 2\ne2e4\n");
+        gui.flush();
+
+        Pattern answer = Pattern.compile("^move ", Pattern.MULTILINE);
+        long deadline = System.nanoTime() + TimeUnit.MINUTES.toNanos(1);
+        boolean answered = false;
+        while (!answered && System.nanoTime() < deadline) {
+            Thread.sleep(100);
+            synchronized (writer) {
+                answered = answer.matcher(writer.toString()).find();
+            }
         }
 
-        Assert.assertTrue(text.contains("move "));
+        gui.write("quit\n");
+        gui.close();
+        game.join(TimeUnit.SECONDS.toMillis(10));
+
+        Assert.assertTrue(answered);
     }
 }
