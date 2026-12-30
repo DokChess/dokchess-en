@@ -29,7 +29,7 @@ import rx.subjects.ReplaySubject;
  */
 public class MockEngine implements Engine {
 
-    private Move zug;
+    private Move move;
 
     public MockEngine() {
     }
@@ -37,10 +37,10 @@ public class MockEngine implements Engine {
     /**
      * Erzeugt eine Engine, die beim Ermitteln genau diesen Zug liefert.
      *
-     * @param zug der zu spielende Zug.
+     * @param move der zu spielende Zug.
      */
-    public MockEngine(Move zug) {
-        this.zug = zug;
+    public MockEngine(Move move) {
+        this.move = move;
     }
 
 
@@ -52,8 +52,8 @@ public class MockEngine implements Engine {
     public Observable<Move> determineYourMove() {
 
         ReplaySubject<Move> subject = ReplaySubject.create();
-        if (zug != null) {
-            subject.onNext(zug);
+        if (move != null) {
+            subject.onNext(move);
         }
         subject.onCompleted();
 

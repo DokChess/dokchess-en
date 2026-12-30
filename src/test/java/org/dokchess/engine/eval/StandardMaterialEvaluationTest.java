@@ -31,24 +31,24 @@ import org.junit.Test;
 public class StandardMaterialEvaluationTest {
 
     @Test
-    public void beiGrundStellungKommt0raus() {
+    public void startingPositionIsRated0() {
 
-        Position stellung = new Position();
+        Position position = new Position();
         Evaluation evaluation = new StandardMaterialEvaluation();
 
-        int wert = evaluation.evaluatePosition(stellung, stellung.getToMove());
-        Assert.assertEquals(Evaluation.BALANCED, wert);
+        int value = evaluation.evaluatePosition(position, position.getToMove());
+        Assert.assertEquals(Evaluation.BALANCED, value);
     }
 
     @Test
-    public void dameIstBesserAlsTurm() {
+    public void queenIsBetterThanRook() {
 
         // Weiss hat eine Dame, schwarz einen Turm.
-        Position stellung = new Position("8/Q1K5/8/8/8/6k1/6r1/8 w - - 0 1");
+        Position position = new Position("8/Q1K5/8/8/8/6k1/6r1/8 w - - 0 1");
         Evaluation evaluation = new StandardMaterialEvaluation();
 
-        int wert = evaluation.evaluatePosition(stellung, Colour.WHITE);
-        Assert.assertTrue(wert > 0);
+        int value = evaluation.evaluatePosition(position, Colour.WHITE);
+        Assert.assertTrue(value > 0);
     }
 
 }

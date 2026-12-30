@@ -36,31 +36,31 @@ import java.io.InputStream;
 public class DefaultEngineTest {
 
     @Test
-    public void ohneEroeffnungsbiblithek() {
+    public void withoutOpeningLibrary() {
 
-        ChessRules regeln = new DefaultChessRules();
-        DefaultEngine engine = new DefaultEngine(regeln);
+        ChessRules rules = new DefaultChessRules();
+        DefaultEngine engine = new DefaultEngine(rules);
 
-        Position anfang = new Position();
-        engine.setupPieces(anfang);
+        Position start = new Position();
+        engine.setupPieces(start);
 
         Observable<Move> observable = engine.determineYourMove();
         Assert.assertNotNull(observable);
     }
 
     @Test
-    public void mitEroeffnungsbiblithek() throws IOException {
+    public void withOpeningLibrary() throws IOException {
 
         InputStream is = getClass().getClassLoader().getResourceAsStream(
                 "org/dokchess/opening/polyglot/GiuocoPiano.bin");
-        PolyglotOpeningBook buch = new PolyglotOpeningBook(is);
+        PolyglotOpeningBook book = new PolyglotOpeningBook(is);
         is.close();
 
-        ChessRules regeln = new DefaultChessRules();
-        DefaultEngine engine = new DefaultEngine(regeln, buch);
+        ChessRules rules = new DefaultChessRules();
+        DefaultEngine engine = new DefaultEngine(rules, book);
 
-        Position anfang = new Position();
-        engine.setupPieces(anfang);
+        Position start = new Position();
+        engine.setupPieces(start);
 
         Observable<Move> observable = engine.determineYourMove();
         Assert.assertNotNull(observable);

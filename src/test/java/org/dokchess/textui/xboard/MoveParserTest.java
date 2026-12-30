@@ -24,13 +24,13 @@ import static org.junit.Assert.*;
 
 public class MoveParserTest {
 
-    private static final Piece WEISSER_KOENIG = new Piece(PieceType.KING,
+    private static final Piece WHITE_KING = new Piece(PieceType.KING,
             Colour.WHITE);
-    private static final Piece WEISSER_BAUER = new Piece(PieceType.PAWN,
+    private static final Piece WHITE_PAWN = new Piece(PieceType.PAWN,
             Colour.WHITE);
 
     @Test
-    public void einfacheZuegeVonXBoard() {
+    public void simpleMovesFromXboard() {
 
         Position position = new Position();
         MoveParser parser = new MoveParser();
@@ -42,7 +42,7 @@ public class MoveParserTest {
             assertNotNull(move);
             assertEquals(Squares.e2, move.getFrom());
             assertEquals(Squares.e3, move.getTo());
-            assertEquals(WEISSER_BAUER, move.getPiece());
+            assertEquals(WHITE_PAWN, move.getPiece());
             assertTrue(move.isPawnMove());
             assertFalse(move.isPawnAdvancesTwo());
         }
@@ -54,14 +54,14 @@ public class MoveParserTest {
             assertNotNull(move);
             assertEquals(Squares.e2, move.getFrom());
             assertEquals(Squares.e4, move.getTo());
-            assertEquals(WEISSER_BAUER, move.getPiece());
+            assertEquals(WHITE_PAWN, move.getPiece());
             assertTrue(move.isPawnMove());
             assertTrue(move.isPawnAdvancesTwo());
         }
     }
 
     @Test
-    public void umwandlungInDameVonXBoard() {
+    public void promotionToQueenFromXboard() {
 
         Position position = new Position("8/2k3P1/8/8/8/8/4K3/8 w - - 0 1");
         MoveParser parser = new MoveParser();
@@ -72,26 +72,26 @@ public class MoveParserTest {
         assertNotNull(move);
         assertEquals(Squares.g7, move.getFrom());
         assertEquals(Squares.g8, move.getTo());
-        assertEquals(WEISSER_BAUER, move.getPiece());
+        assertEquals(WHITE_PAWN, move.getPiece());
         assertTrue(move.isPawnMove());
         assertTrue(move.isPromotion());
         assertEquals(PieceType.QUEEN, move.getPromotion());
     }
 
     @Test
-    public void rochadeNachXBoard() {
+    public void castlingToXboard() {
         MoveParser parser = new MoveParser();
-        Move kingsideCastle = new Move(WEISSER_KOENIG, Squares.e1, Squares.g1);
+        Move kingsideCastle = new Move(WHITE_KING, Squares.e1, Squares.g1);
 
         String output = parser.toXboard(kingsideCastle);
         assertEquals("move e1g1", output);
     }
 
     @Test
-    public void umwandlungInDameNachXBoard() {
+    public void promotionToQueenToXboard() {
 
         MoveParser parser = new MoveParser();
-        Move promotion = new Move(WEISSER_BAUER, Squares.h7, Squares.h8,
+        Move promotion = new Move(WHITE_PAWN, Squares.h7, Squares.h8,
                 PieceType.QUEEN);
 
         String output = parser.toXboard(promotion);

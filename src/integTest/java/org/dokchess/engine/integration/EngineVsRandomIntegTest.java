@@ -59,7 +59,7 @@ public class EngineVsRandomIntegTest {
         dokChess.setupPieces(board);
 
         Observable<Move> whiteMoves = dokChess.determineYourMove();
-        whiteMoves.subscribe(new ZugHinRueck());
+        whiteMoves.subscribe(new MoveExchange());
 
         final ScheduledExecutorService executor = Executors.newScheduledThreadPool(1);
         executor.scheduleAtFixedRate(new Runnable() {
@@ -87,13 +87,13 @@ public class EngineVsRandomIntegTest {
         dokChess.performMove(move);
     }
 
-    class ZugHinRueck implements rx.Observer<Move> {
+    class MoveExchange implements rx.Observer<Move> {
 
         Move bestMove = null;
 
         @Override
-        public void onNext(Move zug) {
-            bestMove = zug;
+        public void onNext(Move move) {
+            bestMove = move;
         }
 
         @Override
@@ -103,8 +103,8 @@ public class EngineVsRandomIntegTest {
 
             if (!gameOver()) {
 
-                Move zug = determineBlackMove();
-                move(zug);
+                Move move = determineBlackMove();
+                move(move);
 
                 if (!gameOver()) {
                     bestMove = null;
@@ -138,10 +138,10 @@ public class EngineVsRandomIntegTest {
 
             @Override
             public int compare(Move z1, Move z2) {
-                return zugWert(z2) - zugWert(z1);
+                return moveValue(z2) - moveValue(z1);
             }
 
-            int zugWert(Move move) {
+            int moveValue(Move move) {
                 int value = 0;
 
                 if (move.isCapture()) {

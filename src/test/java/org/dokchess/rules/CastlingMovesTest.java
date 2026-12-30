@@ -29,119 +29,119 @@ import static org.dokchess.domain.Squares.e8;
 
 public class CastlingMovesTest {
 
-    private static final Piece WEISSER_KOENIG = new Piece(PieceType.KING, Colour.WHITE);
-    private static final Piece SCHWARZER_KOENIG = new Piece(PieceType.KING, Colour.BLACK);
+    private static final Piece WHITE_KING = new Piece(PieceType.KING, Colour.WHITE);
+    private static final Piece BLACK_KING = new Piece(PieceType.KING, Colour.BLACK);
 
     @Test
-    public void weisseRochadenErlaubt() {
-        Position stellung = new Position("r3k2r/ppp2ppp/8/3p4/3P4/8/PPP2PPP/R3K2R w KQkq - 0 1");
+    public void whiteCastlingsAllowed() {
+        Position position = new Position("r3k2r/ppp2ppp/8/3p4/3P4/8/PPP2PPP/R3K2R w KQkq - 0 1");
 
         CastlingMoves castlingMoves = new CastlingMoves();
-        List<Move> zuege = new ArrayList<Move>();
+        List<Move> moves = new ArrayList<Move>();
 
-        castlingMoves.addMoveCandidates(e1, stellung, zuege);
-        Assert.assertEquals(2, zuege.size());
-        for (Move zug : zuege) {
-            Assert.assertTrue(zug.getPiece().equals(WEISSER_KOENIG));
-            Assert.assertEquals(e1, zug.getFrom());
+        castlingMoves.addMoveCandidates(e1, position, moves);
+        Assert.assertEquals(2, moves.size());
+        for (Move move : moves) {
+            Assert.assertTrue(move.getPiece().equals(WHITE_KING));
+            Assert.assertEquals(e1, move.getFrom());
         }
     }
 
     @Test
-    public void weisseRochadenNichtErlaubt() {
-        Position stellung = new Position("r3k2r/ppp2ppp/8/3p4/3P4/8/PPP2PPP/R3K2R w kq - 0 1");
+    public void whiteCastlingsNotAllowed() {
+        Position position = new Position("r3k2r/ppp2ppp/8/3p4/3P4/8/PPP2PPP/R3K2R w kq - 0 1");
 
         CastlingMoves castlingMoves = new CastlingMoves();
-        List<Move> zuege = new ArrayList<Move>();
+        List<Move> moves = new ArrayList<Move>();
 
-        castlingMoves.addMoveCandidates(e1, stellung, zuege);
-        Assert.assertEquals(0, zuege.size());
+        castlingMoves.addMoveCandidates(e1, position, moves);
+        Assert.assertEquals(0, moves.size());
     }
 
     @Test
-    public void schwarzeRochadenErlaubt() {
-        Position stellung = new Position("r3k2r/ppp2ppp/8/3p4/3P4/8/PPP2PPP/R3K2R b KQkq - 0 1");
+    public void blackCastlingsAllowed() {
+        Position position = new Position("r3k2r/ppp2ppp/8/3p4/3P4/8/PPP2PPP/R3K2R b KQkq - 0 1");
 
         CastlingMoves castlingMoves = new CastlingMoves();
-        List<Move> zuege = new ArrayList<Move>();
+        List<Move> moves = new ArrayList<Move>();
 
-        castlingMoves.addMoveCandidates(e8, stellung, zuege);
-        Assert.assertEquals(2, zuege.size());
-        for (Move zug : zuege) {
-            Assert.assertTrue(zug.getPiece().equals(SCHWARZER_KOENIG));
-            Assert.assertEquals(e8, zug.getFrom());
+        castlingMoves.addMoveCandidates(e8, position, moves);
+        Assert.assertEquals(2, moves.size());
+        for (Move move : moves) {
+            Assert.assertTrue(move.getPiece().equals(BLACK_KING));
+            Assert.assertEquals(e8, move.getFrom());
         }
     }
 
     @Test
-    public void schwarzeRochadenNichtErlaubt() {
-        Position stellung = new Position("r3k2r/ppp2ppp/8/3p4/3P4/8/PPP2PPP/R3K2R b KQ - 0 1");
+    public void blackCastlingsNotAllowed() {
+        Position position = new Position("r3k2r/ppp2ppp/8/3p4/3P4/8/PPP2PPP/R3K2R b KQ - 0 1");
 
         CastlingMoves castlingMoves = new CastlingMoves();
-        List<Move> zuege = new ArrayList<Move>();
+        List<Move> moves = new ArrayList<Move>();
 
-        castlingMoves.addMoveCandidates(e8, stellung, zuege);
-        Assert.assertEquals(0, zuege.size());
+        castlingMoves.addMoveCandidates(e8, position, moves);
+        Assert.assertEquals(0, moves.size());
     }
 
     @Test
-    public void felderMuesserFreiSeinBeiWeiss() {
-        Position stellung = new Position("rn2kb1r/ppp2ppp/8/3p4/3P4/8/PPP2PPP/RN2KB1R w KQkq - 0 1");
+    public void squaresMustBeFreeForWhite() {
+        Position position = new Position("rn2kb1r/ppp2ppp/8/3p4/3P4/8/PPP2PPP/RN2KB1R w KQkq - 0 1");
         CastlingMoves castlingMoves = new CastlingMoves();
-        List<Move> zuege = new ArrayList<Move>();
+        List<Move> moves = new ArrayList<Move>();
 
-        castlingMoves.addMoveCandidates(e1, stellung, zuege);
-        Assert.assertEquals(0, zuege.size());
+        castlingMoves.addMoveCandidates(e1, position, moves);
+        Assert.assertEquals(0, moves.size());
     }
 
     @Test
-    public void felderMuesserFreiSeinBeiSchwarz() {
-        Position stellung = new Position("rn2kb1r/ppp2ppp/8/3p4/3P4/8/PPP2PPP/RN2KB1R b KQkq - 0 1");
+    public void squaresMustBeFreeForBlack() {
+        Position position = new Position("rn2kb1r/ppp2ppp/8/3p4/3P4/8/PPP2PPP/RN2KB1R b KQkq - 0 1");
         CastlingMoves castlingMoves = new CastlingMoves();
-        List<Move> zuege = new ArrayList<Move>();
+        List<Move> moves = new ArrayList<Move>();
 
-        castlingMoves.addMoveCandidates(e8, stellung, zuege);
-        Assert.assertEquals(0, zuege.size());
+        castlingMoves.addMoveCandidates(e8, position, moves);
+        Assert.assertEquals(0, moves.size());
     }
 
     @Test
-    public void koenigDarfNichtImSchachStehenBeiWeiss() {
-        Position stellung = new Position("r3k2r/ppp2ppp/8/1B1pq3/3P4/8/PPP2PPP/R3K2R w KQkq - 0 1");
+    public void kingMustNotBeInCheckForWhite() {
+        Position position = new Position("r3k2r/ppp2ppp/8/1B1pq3/3P4/8/PPP2PPP/R3K2R w KQkq - 0 1");
         CastlingMoves castlingMoves = new CastlingMoves();
-        List<Move> zuege = new ArrayList<Move>();
+        List<Move> moves = new ArrayList<Move>();
 
-        castlingMoves.addMoveCandidates(e1, stellung, zuege);
-        Assert.assertEquals(0, zuege.size());
+        castlingMoves.addMoveCandidates(e1, position, moves);
+        Assert.assertEquals(0, moves.size());
     }
 
     @Test
-    public void koenigDarfNichtImSchachStehenBeiSchwarz() {
-        Position stellung = new Position("r3k2r/ppp2ppp/8/1B1pq3/3P4/8/PPP2PPP/R3K2R b KQkq - 0 1");
+    public void kingMustNotBeInCheckForBlack() {
+        Position position = new Position("r3k2r/ppp2ppp/8/1B1pq3/3P4/8/PPP2PPP/R3K2R b KQkq - 0 1");
         CastlingMoves castlingMoves = new CastlingMoves();
-        List<Move> zuege = new ArrayList<Move>();
+        List<Move> moves = new ArrayList<Move>();
 
-        castlingMoves.addMoveCandidates(e8, stellung, zuege);
-        Assert.assertEquals(0, zuege.size());
+        castlingMoves.addMoveCandidates(e8, position, moves);
+        Assert.assertEquals(0, moves.size());
     }
 
     @Test
-    public void koenigDarfNichtUeberAngriffendeFelderRochierenBeiWeiss() {
-        Position stellung = new Position("r3k2r/ppp2ppp/8/1b6/1B1Q1b2/8/PPP2PPP/R3K2R w KQkq - 0 1");
+    public void kingMustNotCastleThroughAttackedSquaresForWhite() {
+        Position position = new Position("r3k2r/ppp2ppp/8/1b6/1B1Q1b2/8/PPP2PPP/R3K2R w KQkq - 0 1");
         CastlingMoves castlingMoves = new CastlingMoves();
-        List<Move> zuege = new ArrayList<Move>();
+        List<Move> moves = new ArrayList<Move>();
 
-        castlingMoves.addMoveCandidates(e1, stellung, zuege);
-        Assert.assertEquals(0, zuege.size());
+        castlingMoves.addMoveCandidates(e1, position, moves);
+        Assert.assertEquals(0, moves.size());
     }
 
     @Test
-    public void koenigDarfNichtUeberAngriffendeFelderRochierenBeiSchwarz() {
-        Position stellung = new Position("r3k2r/ppp2ppp/8/1b6/1B1Q1b2/8/PPP2PPP/R3K2R b KQkq - 0 1");
+    public void kingMustNotCastleThroughAttackedSquaresForBlack() {
+        Position position = new Position("r3k2r/ppp2ppp/8/1b6/1B1Q1b2/8/PPP2PPP/R3K2R b KQkq - 0 1");
         CastlingMoves castlingMoves = new CastlingMoves();
-        List<Move> zuege = new ArrayList<Move>();
+        List<Move> moves = new ArrayList<Move>();
 
-        castlingMoves.addMoveCandidates(e8, stellung, zuege);
-        Assert.assertEquals(0, zuege.size());
+        castlingMoves.addMoveCandidates(e8, position, moves);
+        Assert.assertEquals(0, moves.size());
     }
 
 }

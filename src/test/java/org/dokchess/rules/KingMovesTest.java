@@ -28,97 +28,97 @@ import static org.dokchess.domain.Squares.*;
 
 public class KingMovesTest {
 
-    private static final Piece KOENIG_WEISS = new Piece(PieceType.KING,
+    private static final Piece WHITE_KING = new Piece(PieceType.KING,
             Colour.WHITE);
 
     @Test
-    public void koenigInDerEcke() {
+    public void kingInCorner() {
 
         {
-            Position weisserKoenigA1 = new Position("8/8/8/8/8/8/8/K7 w - - 0 1");
+            Position whiteKingA1 = new Position("8/8/8/8/8/8/8/K7 w - - 0 1");
 
             KingMoves kingMoves = new KingMoves();
-            List<Move> zuege = new ArrayList<Move>();
+            List<Move> moves = new ArrayList<Move>();
 
-            kingMoves.addMoveCandidates(a1, weisserKoenigA1, zuege);
+            kingMoves.addMoveCandidates(a1, whiteKingA1, moves);
 
-            Assert.assertEquals(3, zuege.size());
-            for (Move zug : zuege) {
-                Assert.assertEquals(a1, zug.getFrom());
+            Assert.assertEquals(3, moves.size());
+            for (Move move : moves) {
+                Assert.assertEquals(a1, move.getFrom());
             }
-            Square[] ziele = {a2, b2, b1};
-            for (Square ziel : ziele) {
-                Move zuTesten = new Move(KOENIG_WEISS, a1, ziel);
-                Assert.assertTrue(zuege.contains(zuTesten));
+            Square[] targets = {a2, b2, b1};
+            for (Square target : targets) {
+                Move toTest = new Move(WHITE_KING, a1, target);
+                Assert.assertTrue(moves.contains(toTest));
             }
         }
 
         {
-            Position weisserKoenigH8 = new Position("7K/8/8/8/8/8/8/8 w - - 0 1");
+            Position whiteKingH8 = new Position("7K/8/8/8/8/8/8/8 w - - 0 1");
 
             KingMoves kingMoves = new KingMoves();
-            List<Move> zuege = new ArrayList<Move>();
+            List<Move> moves = new ArrayList<Move>();
 
-            kingMoves.addMoveCandidates(h8, weisserKoenigH8, zuege);
-            Assert.assertEquals(3, zuege.size());
-            for (Move zug : zuege) {
-                Assert.assertEquals(h8, zug.getFrom());
+            kingMoves.addMoveCandidates(h8, whiteKingH8, moves);
+            Assert.assertEquals(3, moves.size());
+            for (Move move : moves) {
+                Assert.assertEquals(h8, move.getFrom());
             }
-            Square[] ziele = {g8, g7, h7};
-            for (Square ziel : ziele) {
-                Move zuTesten = new Move(KOENIG_WEISS, h8, ziel);
-                Assert.assertTrue(zuege.contains(zuTesten));
-            }
-        }
-    }
-
-    @Test
-    public void koenigImZentrum() {
-
-        {
-            Position weisserKoenigD5 = new Position("8/8/8/3K4/8/8/8/8 w - - 0 1");
-
-            KingMoves kingMoves = new KingMoves();
-            List<Move> zuege = new ArrayList<Move>();
-
-            kingMoves.addMoveCandidates(d5, weisserKoenigD5, zuege);
-
-            Assert.assertEquals(8, zuege.size());
-            for (Move zug : zuege) {
-                Assert.assertEquals(d5, zug.getFrom());
-            }
-            Square[] ziele = {c6, c6, e6, c5, e5, c4, d4, e4};
-            for (Square ziel : ziele) {
-                Move zuTesten = new Move(KOENIG_WEISS, d5, ziel);
-                Assert.assertTrue(zuTesten.toString(), zuege.contains(zuTesten));
+            Square[] targets = {g8, g7, h7};
+            for (Square target : targets) {
+                Move toTest = new Move(WHITE_KING, h8, target);
+                Assert.assertTrue(moves.contains(toTest));
             }
         }
     }
 
     @Test
-    public void koenigSchlaegt() {
+    public void kingInCentre() {
 
         {
-            Position weisserKoenigSchlaegtZweiFiguren = new Position("8/8/4n3/2NKr3/3R4/8/8/8 w - - 0 1");
+            Position whiteKingD5 = new Position("8/8/8/3K4/8/8/8/8 w - - 0 1");
 
             KingMoves kingMoves = new KingMoves();
-            List<Move> zuege = new ArrayList<Move>();
+            List<Move> moves = new ArrayList<Move>();
+
+            kingMoves.addMoveCandidates(d5, whiteKingD5, moves);
+
+            Assert.assertEquals(8, moves.size());
+            for (Move move : moves) {
+                Assert.assertEquals(d5, move.getFrom());
+            }
+            Square[] targets = {c6, c6, e6, c5, e5, c4, d4, e4};
+            for (Square target : targets) {
+                Move toTest = new Move(WHITE_KING, d5, target);
+                Assert.assertTrue(toTest.toString(), moves.contains(toTest));
+            }
+        }
+    }
+
+    @Test
+    public void kingCaptures() {
+
+        {
+            Position whiteKingCapturesTwoPieces = new Position("8/8/4n3/2NKr3/3R4/8/8/8 w - - 0 1");
+
+            KingMoves kingMoves = new KingMoves();
+            List<Move> moves = new ArrayList<Move>();
 
             kingMoves.addMoveCandidates(d5,
-                    weisserKoenigSchlaegtZweiFiguren, zuege);
+                    whiteKingCapturesTwoPieces, moves);
 
-            Assert.assertEquals(6, zuege.size());
-            for (Move zug : zuege) {
-                Assert.assertEquals(d5, zug.getFrom());
+            Assert.assertEquals(6, moves.size());
+            for (Move move : moves) {
+                Assert.assertEquals(d5, move.getFrom());
             }
 
-            Move schlaegtSchwarzenSpringer = new Move(KOENIG_WEISS, d5, e6, true);
-            Move schlaegtScvhwarzenTurm = new Move(KOENIG_WEISS, d5, e5, true);
+            Move capturesBlackKnight = new Move(WHITE_KING, d5, e6, true);
+            Move capturesBlackRook = new Move(WHITE_KING, d5, e5, true);
 
-            Assert.assertTrue(schlaegtSchwarzenSpringer.toString(),
-                    zuege.contains(schlaegtSchwarzenSpringer));
-            Assert.assertTrue(schlaegtScvhwarzenTurm.toString(),
-                    zuege.contains(schlaegtScvhwarzenTurm));
+            Assert.assertTrue(capturesBlackKnight.toString(),
+                    moves.contains(capturesBlackKnight));
+            Assert.assertTrue(capturesBlackRook.toString(),
+                    moves.contains(capturesBlackRook));
         }
     }
 

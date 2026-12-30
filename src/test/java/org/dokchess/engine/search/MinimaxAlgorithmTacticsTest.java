@@ -33,15 +33,15 @@ import static org.dokchess.domain.Squares.*;
  *
  * @author StefanZ
  */
-public class MinimaxAlgorithmTaktikTest {
+public class MinimaxAlgorithmTacticsTest {
 
-    private MinimaxAlgorithm algorithmus;
+    private MinimaxAlgorithm algorithm;
 
     @Before
     public void setup() {
-        algorithmus = new MinimaxAlgorithm();
-        algorithmus.setEvaluation(new StandardMaterialEvaluation());
-        algorithmus.setChessRules(new DefaultChessRules());
+        algorithm = new MinimaxAlgorithm();
+        algorithm.setEvaluation(new StandardMaterialEvaluation());
+        algorithm.setChessRules(new DefaultChessRules());
     }
 
     @Test
@@ -52,15 +52,15 @@ public class MinimaxAlgorithmTaktikTest {
      * Quelle des Beispiels: Wikipedia.
      * http://de.wikipedia.org/wiki/Spie%c3%9f_(Schach)
      */
-    public void laeuferSpiess() {
-        algorithmus.setDepth(4);
+    public void bishopSkewer() {
+        algorithm.setDepth(4);
 
-        Position stellung = new Position(
+        Position position = new Position(
                 "8/3qkb2/8/8/4KB2/5Q2/8/8 b - - 0 1");
-        Move z = algorithmus.determineBestMove(stellung);
+        Move move = algorithm.determineBestMove(position);
 
-        Assert.assertEquals(f7, z.getFrom());
-        Assert.assertEquals(d5, z.getTo());
+        Assert.assertEquals(f7, move.getFrom());
+        Assert.assertEquals(d5, move.getTo());
     }
 
     @Test
@@ -70,15 +70,15 @@ public class MinimaxAlgorithmTaktikTest {
      * Quelle des Beispiels: Wikipedia.
      * http://de.wikipedia.org/wiki/Gabel_(Schach)
      */
-    public void bauernGabel() {
-        algorithmus.setDepth(4);
+    public void pawnFork() {
+        algorithm.setDepth(4);
 
-        Position stellung = new Position(
+        Position position = new Position(
                 "8/5k2/2r1r3/8/3P4/6P1/5PK1/8 w - - 0 1");
-        Move z = algorithmus.determineBestMove(stellung);
+        Move move = algorithm.determineBestMove(position);
 
-        Assert.assertEquals(d4, z.getFrom());
-        Assert.assertEquals(d5, z.getTo());
+        Assert.assertEquals(d4, move.getFrom());
+        Assert.assertEquals(d5, move.getTo());
 
     }
 }

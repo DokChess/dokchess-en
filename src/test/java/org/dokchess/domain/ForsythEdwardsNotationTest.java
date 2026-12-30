@@ -47,8 +47,8 @@ public class ForsythEdwardsNotationTest {
     public void enPassantToString() {
 
         Position s = new Position();
-        Move z = new Move(new Piece(PAWN, WHITE), e2, e4);
-        s = s.performMove(z);
+        Move move = new Move(new Piece(PAWN, WHITE), e2, e4);
+        s = s.performMove(move);
 
         String fen = ForsythEdwardsNotation.toString(s);
         Assert.assertEquals("rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq e3 0 1", fen);

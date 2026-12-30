@@ -30,59 +30,59 @@ import java.util.List;
 
 public class SelectionModeTest {
 
-    PolyglotOpeningBook buch = null;
+    PolyglotOpeningBook book = null;
 
     @Before
-    public void buchLaden() throws IOException {
+    public void loadBook() throws IOException {
         InputStream is = getClass().getClassLoader().getResourceAsStream(
                 "org/dokchess/opening/polyglot/demoBook.bin");
-        buch = new PolyglotOpeningBook(is);
+        book = new PolyglotOpeningBook(is);
     }
 
 
     @Test
-    public void haeufigster() {
-        buch.setSelectionMode(SelectionMode.MOST_PLAYED);
+    public void mostPlayed() {
+        book.setSelectionMode(SelectionMode.MOST_PLAYED);
 
-        Position stellung = new Position();
-        List<BookEntry> eintraege = buch.findEntriesByFen(stellung.toString());
+        Position position = new Position();
+        List<BookEntry> entries = book.findEntriesByFen(position.toString());
 
         // Zug mit hoechstem Gewicht in der Liste ermitteln
-        int maxGewicht = Integer.MIN_VALUE;
-        BookEntry zug1 = null;
-        for (BookEntry e : eintraege) {
-            if (e.getWeightAsInt() > maxGewicht) {
-                zug1 = e;
-                maxGewicht = e.getWeightAsInt();
+        int maxWeight = Integer.MIN_VALUE;
+        BookEntry move1 = null;
+        for (BookEntry e : entries) {
+            if (e.getWeightAsInt() > maxWeight) {
+                move1 = e;
+                maxWeight = e.getWeightAsInt();
             }
         }
 
         // Pruefen, dass der geliefert wird.
-        Move zug2 = buch.lookUpMove(stellung);
-        Assert.assertEquals(zug1.getMoveFrom(), zug2.getFrom().toString());
-        Assert.assertEquals(zug1.getMoveTo(), zug2.getTo().toString());
+        Move move2 = book.lookUpMove(position);
+        Assert.assertEquals(move1.getMoveFrom(), move2.getFrom().toString());
+        Assert.assertEquals(move1.getMoveTo(), move2.getTo().toString());
     }
 
     @Test
-    public void erster() {
-        buch.setSelectionMode(SelectionMode.FIRST);
+    public void first() {
+        book.setSelectionMode(SelectionMode.FIRST);
 
-        Position stellung = new Position();
-        List<BookEntry> eintraege = buch.findEntriesByFen(stellung.toString());
-        BookEntry zug1 = eintraege.get(0);
+        Position position = new Position();
+        List<BookEntry> entries = book.findEntriesByFen(position.toString());
+        BookEntry move1 = entries.get(0);
 
-        Move zug2 = buch.lookUpMove(stellung);
-        Assert.assertEquals(zug1.getMoveFrom(), zug2.getFrom().toString());
-        Assert.assertEquals(zug1.getMoveTo(), zug2.getTo().toString());
+        Move move2 = book.lookUpMove(position);
+        Assert.assertEquals(move1.getMoveFrom(), move2.getFrom().toString());
+        Assert.assertEquals(move1.getMoveTo(), move2.getTo().toString());
     }
 
     @Test
-    public void zufaellig() {
-        buch.setSelectionMode(SelectionMode.RANDOM);
+    public void random() {
+        book.setSelectionMode(SelectionMode.RANDOM);
 
-        Position anfang = new Position();
-        Move zug = buch.lookUpMove(anfang);
+        Position start = new Position();
+        Move move = book.lookUpMove(start);
 
-        Assert.assertNotNull(zug);
+        Assert.assertNotNull(move);
     }
 }

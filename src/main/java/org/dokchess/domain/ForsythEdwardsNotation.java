@@ -92,20 +92,20 @@ final class ForsythEdwardsNotation {
         if (castlingsAvailable.equals("-")) {
             pos.setCastlingsAvailable(EnumSet.noneOf(CastlingType.class));
         } else {
-            EnumSet<CastlingType> rechte = EnumSet.noneOf(CastlingType.class);
+            EnumSet<CastlingType> rights = EnumSet.noneOf(CastlingType.class);
             for (int i = 0; i < castlingsAvailable.length(); ++i) {
                 char c = castlingsAvailable.charAt(i);
-                rechte.add(CastlingType.fromLetter(c));
+                rights.add(CastlingType.fromLetter(c));
             }
-            pos.setCastlingsAvailable(rechte);
+            pos.setCastlingsAvailable(rights);
         }
 
         String enPassant = groups[3];
         if (enPassant.equals("-")) {
             pos.setEnPassantSquare(null);
         } else {
-            Square enPassantFeld = new Square(enPassant);
-            pos.setEnPassantSquare(enPassantFeld);
+            Square enPassantField = new Square(enPassant);
+            pos.setEnPassantSquare(enPassantField);
         }
     }
 

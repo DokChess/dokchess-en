@@ -27,31 +27,45 @@ import org.junit.Before;
 import org.junit.Test;
 
 /**
- * Tests fuer Matt im Minimax-Algorithmus
+ * Tests fuer Patt im Minimax-Algorithmus
  */
-public class MinimaxAlgorithmMattTest {
+public class MinimaxAlgorithmStalemateTest {
 
-    private MinimaxAlgorithm algorithmus;
+    private MinimaxAlgorithm algorithm;
 
     @Before
     public void setup() {
-        algorithmus = new MinimaxAlgorithm();
-        algorithmus.setEvaluation(new StandardMaterialEvaluation());
-        algorithmus.setChessRules(new DefaultChessRules());
+        algorithm = new MinimaxAlgorithm();
+        algorithm.setEvaluation(new StandardMaterialEvaluation());
+        algorithm.setChessRules(new DefaultChessRules());
     }
 
     /**
-     * Matt in einem Zug (Schaefermatt). Siegzug fuer weiss: Dame h5xf7
+     * Weiss rettet sich in ein Patt.
+     * <p/>
+     * Quelle des Beispiels: Wikipedia.
+     * http://de.wikipedia.org/wiki/Spie%c3%9f_(Schach)
      */
     @Test
-    public void schaeferMatt() {
+    public void liquidationIntoStalemate() {
+        algorithm.setDepth(4);
 
-        algorithmus.setDepth(2);
+        Position position = new Position("1k6/1p5R/8/8/1q6/p7/P7/K7 w - - 0 1");
+        Move move = algorithm.determineBestMove(position);
 
-        Position stellung = new Position(
-                "r1bqkb1r/pppp1ppp/2n2n2/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR w KQkq - 0 1");
-        Move z = algorithmus.determineBestMove(stellung);
+        Assert.assertEquals("R h7xb7", move.toString());
+    }
 
-        Assert.assertEquals("Q h5xf7", z.toString());
+    /**
+     * Schwarz am Zug ist patt.
+     */
+    @Test
+    public void noMoveOnStalemate() {
+        algorithm.setDepth(4);
+
+        Position position = new Position("k7/8/1KN5/8/8/8/8/8 b - - 0 1");
+        Move move = algorithm.determineBestMove(position);
+
+        Assert.assertNull(move);
     }
 }

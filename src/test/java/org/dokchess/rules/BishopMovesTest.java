@@ -33,98 +33,98 @@ import static org.dokchess.domain.Squares.*;
 
 public class BishopMovesTest {
 
-    private static final Piece LAEUFER_WEISS = new Piece(BISHOP,
+    private static final Piece WHITE_BISHOP = new Piece(BISHOP,
             WHITE);
 
     @Test
-    public void einzelnerLaeuferInDerEcke() {
+    public void singleBishopInCorner() {
 
         {
-            Position weisserLaeuferA1 = new Position("8/8/8/8/8/8/8/B7 w - - 0 1");
+            Position whiteBishopA1 = new Position("8/8/8/8/8/8/8/B7 w - - 0 1");
 
             BishopMoves bishopMoves = new BishopMoves();
-            List<Move> zuege = new ArrayList<Move>();
+            List<Move> moves = new ArrayList<Move>();
 
-            bishopMoves.addMoveCandidates(a1, weisserLaeuferA1, zuege);
+            bishopMoves.addMoveCandidates(a1, whiteBishopA1, moves);
 
-            Assert.assertEquals(7, zuege.size());
-            for (Move zug : zuege) {
-                Assert.assertEquals(a1, zug.getFrom());
+            Assert.assertEquals(7, moves.size());
+            for (Move move : moves) {
+                Assert.assertEquals(a1, move.getFrom());
             }
-            Square[] ziele = {b2, c3, d4, e5, f6, g7, h8};
-            for (Square ziel : ziele) {
-                Move zuTesten = new Move(LAEUFER_WEISS, a1, ziel);
-                Assert.assertTrue(zuTesten.toString(), zuege.contains(zuTesten));
+            Square[] targets = {b2, c3, d4, e5, f6, g7, h8};
+            for (Square target : targets) {
+                Move toTest = new Move(WHITE_BISHOP, a1, target);
+                Assert.assertTrue(toTest.toString(), moves.contains(toTest));
             }
         }
 
         {
-            Position weisserLaeuferH1 = new Position("8/8/8/8/8/8/8/7B w - - 0 1");
+            Position whiteBishopH1 = new Position("8/8/8/8/8/8/8/7B w - - 0 1");
 
             BishopMoves bishopMoves = new BishopMoves();
-            List<Move> zuege = new ArrayList<Move>();
+            List<Move> moves = new ArrayList<Move>();
 
-            bishopMoves.addMoveCandidates(h1, weisserLaeuferH1, zuege);
-            Assert.assertEquals(7, zuege.size());
+            bishopMoves.addMoveCandidates(h1, whiteBishopH1, moves);
+            Assert.assertEquals(7, moves.size());
             Square h1 = new Square("h1");
-            for (Move zug : zuege) {
-                Assert.assertEquals(h1, zug.getFrom());
+            for (Move move : moves) {
+                Assert.assertEquals(h1, move.getFrom());
             }
-            Square[] ziele = {a8, b7, c6, d5, e4, f3, g2};
-            for (Square ziel : ziele) {
-                Move zuTesten = new Move(LAEUFER_WEISS, h1, ziel);
-                Assert.assertTrue(zuTesten.toString(), zuege.contains(zuTesten));
-            }
-        }
-    }
-
-    @Test
-    public void einzelnerLaeuferInDerMitte() {
-
-        {
-            Position weisserLaeuferD4 = new Position("8/8/8/8/3B4/8/8/8 w - - 0 1");
-
-            BishopMoves bishopMoves = new BishopMoves();
-            List<Move> zuege = new ArrayList<Move>();
-
-            bishopMoves.addMoveCandidates(d4, weisserLaeuferD4, zuege);
-
-            Assert.assertEquals(13, zuege.size());
-            for (Move zug : zuege) {
-                Assert.assertEquals(d4, zug.getFrom());
-            }
-            Square[] ziele = {a1, b2, c3, e5, f6, g7, h8, a7, b6, c5, e3, f2, g1};
-            for (Square ziel : ziele) {
-                Move zuTesten = new Move(LAEUFER_WEISS, d4, ziel);
-                Assert.assertTrue(zuTesten.toString(), zuege.contains(zuTesten));
+            Square[] targets = {a8, b7, c6, d5, e4, f3, g2};
+            for (Square target : targets) {
+                Move toTest = new Move(WHITE_BISHOP, h1, target);
+                Assert.assertTrue(toTest.toString(), moves.contains(toTest));
             }
         }
     }
 
     @Test
-    public void einzelnerLaeuferSchlaegt() {
+    public void singleBishopInCentre() {
 
         {
-            Position weisserLaeuferSchlaegtZweiFiguren = new Position("8/6n1/1N6/8/3B1r2/8/5r2/6p1 w - - 0 1");
+            Position whiteBishopD4 = new Position("8/8/8/8/3B4/8/8/8 w - - 0 1");
 
             BishopMoves bishopMoves = new BishopMoves();
-            List<Move> zuege = new ArrayList<Move>();
+            List<Move> moves = new ArrayList<Move>();
+
+            bishopMoves.addMoveCandidates(d4, whiteBishopD4, moves);
+
+            Assert.assertEquals(13, moves.size());
+            for (Move move : moves) {
+                Assert.assertEquals(d4, move.getFrom());
+            }
+            Square[] targets = {a1, b2, c3, e5, f6, g7, h8, a7, b6, c5, e3, f2, g1};
+            for (Square target : targets) {
+                Move toTest = new Move(WHITE_BISHOP, d4, target);
+                Assert.assertTrue(toTest.toString(), moves.contains(toTest));
+            }
+        }
+    }
+
+    @Test
+    public void singleBishopCaptures() {
+
+        {
+            Position whiteBishopCapturesTwoPieces = new Position("8/6n1/1N6/8/3B1r2/8/5r2/6p1 w - - 0 1");
+
+            BishopMoves bishopMoves = new BishopMoves();
+            List<Move> moves = new ArrayList<Move>();
 
             bishopMoves.addMoveCandidates(d4,
-                    weisserLaeuferSchlaegtZweiFiguren, zuege);
+                    whiteBishopCapturesTwoPieces, moves);
 
-            Assert.assertEquals(9, zuege.size());
-            for (Move zug : zuege) {
-                Assert.assertEquals(d4, zug.getFrom());
+            Assert.assertEquals(9, moves.size());
+            for (Move move : moves) {
+                Assert.assertEquals(d4, move.getFrom());
             }
 
-            Move schwarzenTurmSchlagen = new Move(LAEUFER_WEISS, d4, f2, true);
-            Move schwarzenSpringerSchlagen = new Move(LAEUFER_WEISS, d4, g7, true);
+            Move captureBlackRook = new Move(WHITE_BISHOP, d4, f2, true);
+            Move captureBlackKnight = new Move(WHITE_BISHOP, d4, g7, true);
 
-            Assert.assertTrue(schwarzenTurmSchlagen.toString(),
-                    zuege.contains(schwarzenTurmSchlagen));
-            Assert.assertTrue(schwarzenSpringerSchlagen.toString(),
-                    zuege.contains(schwarzenSpringerSchlagen));
+            Assert.assertTrue(captureBlackRook.toString(),
+                    moves.contains(captureBlackRook));
+            Assert.assertTrue(captureBlackKnight.toString(),
+                    moves.contains(captureBlackKnight));
         }
     }
 }

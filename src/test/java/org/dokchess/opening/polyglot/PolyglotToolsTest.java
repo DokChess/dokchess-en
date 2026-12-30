@@ -24,7 +24,7 @@ import org.junit.Test;
 public class PolyglotToolsTest {
 
     @Test
-    public void felderInZeichenketten() {
+    public void squaresToStrings() {
 
         String a1 = PolyglotTools.fileAndRankToString(0, 0);
         Assert.assertEquals("a1", a1);
@@ -40,7 +40,7 @@ public class PolyglotToolsTest {
     }
 
     @Test
-    public void longInBytesUmwandeln() {
+    public void convertLongToBytes() {
 
         long longValue = 0x463b96181691fc9cl;
         byte[] byteArray = PolyglotTools.longToByteArray(longValue);
@@ -56,19 +56,19 @@ public class PolyglotToolsTest {
     }
 
     @Test
-    public void zweiBytesInIntUmwandeln() {
+    public void convertTwoBytesToInt() {
 
-        byte[] leer = new byte[2];
-        Assert.assertEquals(0, PolyglotTools.twoBytesToInt(leer));
+        byte[] empty = new byte[2];
+        Assert.assertEquals(0, PolyglotTools.twoBytesToInt(empty));
 
-        byte[] halbvoll = new byte[2];
-        halbvoll[0] = 0;
-        halbvoll[1] = 127;
-        Assert.assertEquals(127, PolyglotTools.twoBytesToInt(halbvoll));
+        byte[] halfFull = new byte[2];
+        halfFull[0] = 0;
+        halfFull[1] = 127;
+        Assert.assertEquals(127, PolyglotTools.twoBytesToInt(halfFull));
 
-        byte[] ganzvoll = new byte[2];
-        ganzvoll[0] = 127;
-        ganzvoll[1] = 127;
-        Assert.assertEquals(32639, PolyglotTools.twoBytesToInt(ganzvoll));
+        byte[] completelyFull = new byte[2];
+        completelyFull[0] = 127;
+        completelyFull[1] = 127;
+        Assert.assertEquals(32639, PolyglotTools.twoBytesToInt(completelyFull));
     }
 }

@@ -15,32 +15,35 @@
  * You should have received a copy of the GNU General Public License
  * along with DokChess.  If not, see <http://www.gnu.org/licenses/>.
  */
-package org.dokchess.rules;
+
+package org.dokchess.engine;
 
 import org.dokchess.domain.Move;
 import org.dokchess.domain.Position;
-import org.junit.Assert;
-import org.junit.Before;
+import org.dokchess.rules.ChessRules;
+import org.dokchess.rules.DefaultChessRules;
 import org.junit.Test;
 
-import java.util.Collection;
-
-public class ZuegeAusAnfangsstellungTest {
-
-    private ChessRules chessRules;
-
-    @Before
-    public void setup() {
-        chessRules = new DefaultChessRules();
-    }
+/**
+ * Test startet eine Berechnung. Zieht dann aber nach 500ms.
+ */
+public class DefaultEngineCancelTest {
 
     @Test
-    /**
-     * Aus der Angangsstellung sind 20 Zuege moeglich.
-     */
-    public void anfangsstellung() {
-        Position anfangsstellung = new Position();
-        Collection<Move> moves = chessRules.getLegalMoves(anfangsstellung);
-        Assert.assertEquals(20, moves.size());
+    public void moveAfter500ms() throws InterruptedException {
+
+        ChessRules rules = new DefaultChessRules();
+        DefaultEngine engine = new DefaultEngine(rules);
+
+        Position start = new Position();
+        engine.setupPieces(start);
+
+        engine.determineYourMove();
+        Thread.sleep(500);
+
+        Move move = rules.getLegalMoves(start).iterator().next();
+        engine.performMove(move);
+
+        Thread.sleep(1000);
     }
 }

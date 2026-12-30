@@ -31,24 +31,24 @@ import org.junit.Test;
  */
 public class MinimaxAlgorithmTest {
 
-    private MinimaxAlgorithm algorithmus;
+    private MinimaxAlgorithm algorithm;
 
     @Before
     public void setup() {
-        algorithmus = new MinimaxAlgorithm();
-        algorithmus.setEvaluation(new StandardMaterialEvaluation());
-        algorithmus.setChessRules(new DefaultChessRules());
+        algorithm = new MinimaxAlgorithm();
+        algorithm.setEvaluation(new StandardMaterialEvaluation());
+        algorithm.setChessRules(new DefaultChessRules());
     }
 
     /**
      * Aus der Grundstellung wird ein Zug gefunden ...
      */
     @Test
-    public void grundstellung() {
-        algorithmus.setDepth(4);
+    public void startingPosition() {
+        algorithm.setDepth(4);
 
-        Position stellung = new Position();
-        Move z = algorithmus.determineBestMove(stellung);
-        Assert.assertNotNull(z);
+        Position position = new Position();
+        Move move = algorithm.determineBestMove(position);
+        Assert.assertNotNull(move);
     }
 }

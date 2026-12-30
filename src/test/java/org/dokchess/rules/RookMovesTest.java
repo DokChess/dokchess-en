@@ -29,103 +29,103 @@ import static org.dokchess.domain.Squares.*;
 
 public class RookMovesTest {
 
-    private static final Piece TURM_WEISS = new Piece(PieceType.ROOK,
+    private static final Piece WHITE_ROOK = new Piece(PieceType.ROOK,
             Colour.WHITE);
 
     @Test
-    public void einzelnerTurmInDerEcke() {
+    public void singleRookInCorner() {
 
         {
-            Position weisserTurmA1 = new Position("8/8/8/8/8/8/8/R7 w - - 0 1");
+            Position whiteRookA1 = new Position("8/8/8/8/8/8/8/R7 w - - 0 1");
 
             RookMoves rookMoves = new RookMoves();
-            List<Move> zuege = new ArrayList<Move>();
+            List<Move> moves = new ArrayList<Move>();
 
-            rookMoves.addMoveCandidates(a1, weisserTurmA1, zuege);
+            rookMoves.addMoveCandidates(a1, whiteRookA1, moves);
 
-            Assert.assertEquals(14, zuege.size());
-            for (Move zug : zuege) {
-                Assert.assertEquals(a1, zug.getFrom());
+            Assert.assertEquals(14, moves.size());
+            for (Move move : moves) {
+                Assert.assertEquals(a1, move.getFrom());
             }
-            Square[] ziele = {b1, c1, d1, e1, f1, g1, h1, a2, a3, a4, a5, a6,
+            Square[] targets = {b1, c1, d1, e1, f1, g1, h1, a2, a3, a4, a5, a6,
                     a7, a8};
-            for (Square ziel : ziele) {
-                Move zuTesten = new Move(TURM_WEISS, a1, ziel);
-                Assert.assertTrue(zuege.contains(zuTesten));
+            for (Square target : targets) {
+                Move toTest = new Move(WHITE_ROOK, a1, target);
+                Assert.assertTrue(moves.contains(toTest));
             }
         }
 
         {
-            Position weisserTurmH8 = new Position("7R/8/8/8/8/8/8/8 w - - 0 1");
+            Position whiteRookH8 = new Position("7R/8/8/8/8/8/8/8 w - - 0 1");
 
             RookMoves rookMoves = new RookMoves();
-            List<Move> zuege = new ArrayList<Move>();
+            List<Move> moves = new ArrayList<Move>();
 
-            rookMoves.addMoveCandidates(h8, weisserTurmH8, zuege);
-            Assert.assertEquals(14, zuege.size());
+            rookMoves.addMoveCandidates(h8, whiteRookH8, moves);
+            Assert.assertEquals(14, moves.size());
 
-            for (Move zug : zuege) {
-                Assert.assertEquals(h8, zug.getFrom());
+            for (Move move : moves) {
+                Assert.assertEquals(h8, move.getFrom());
             }
-            Square[] ziele = {h1, h2, h3, h4, h5, h6, h6, a8, b8, c8, d8, e8,
+            Square[] targets = {h1, h2, h3, h4, h5, h6, h6, a8, b8, c8, d8, e8,
                     f8, g8};
-            for (Square ziel : ziele) {
-                Move zuTesten = new Move(TURM_WEISS, h8, ziel);
-                Assert.assertTrue(zuege.contains(zuTesten));
+            for (Square target : targets) {
+                Move toTest = new Move(WHITE_ROOK, h8, target);
+                Assert.assertTrue(moves.contains(toTest));
             }
         }
     }
 
     @Test
-    public void einzelnerTurmInDerMitte() {
+    public void singleRookInCentre() {
 
         {
-            Position weisserTurmAufD5 = new Position(
+            Position whiteRookOnD5 = new Position(
                     "8/8/8/3R4/8/8/8/8 w - - 0 1");
 
             RookMoves rookMoves = new RookMoves();
-            List<Move> zuege = new ArrayList<Move>();
+            List<Move> moves = new ArrayList<Move>();
 
-            rookMoves.addMoveCandidates(d5, weisserTurmAufD5, zuege);
+            rookMoves.addMoveCandidates(d5, whiteRookOnD5, moves);
 
-            Assert.assertEquals(14, zuege.size());
+            Assert.assertEquals(14, moves.size());
 
-            for (Move zug : zuege) {
-                Assert.assertEquals(d5, zug.getFrom());
+            for (Move move : moves) {
+                Assert.assertEquals(d5, move.getFrom());
             }
-            Square[] ziele = {a5, b5, c5, e5, f5, g5, h5, d1, d2, d3, d4, d6,
+            Square[] targets = {a5, b5, c5, e5, f5, g5, h5, d1, d2, d3, d4, d6,
                     d7, d8};
-            for (Square ziel : ziele) {
-                Move toTest = new Move(TURM_WEISS, d5, ziel);
-                Assert.assertTrue(toTest.toString(), zuege.contains(toTest));
+            for (Square target : targets) {
+                Move toTest = new Move(WHITE_ROOK, d5, target);
+                Assert.assertTrue(toTest.toString(), moves.contains(toTest));
             }
         }
     }
 
     @Test
-    public void einzelnerTurmSchlaegt() {
+    public void singleRookCaptures() {
 
-        Position weisserTurmSchlaegtZweiFiguren = new Position(
+        Position whiteRookCapturesTwoPieces = new Position(
                 "8/3q4/8/8/8/Q2R2bb/8/3N4 w - - 0 1");
 
         RookMoves rookMoves = new RookMoves();
-        List<Move> zuege = new ArrayList<Move>();
+        List<Move> moves = new ArrayList<Move>();
 
-        rookMoves.addMoveCandidates(d3, weisserTurmSchlaegtZweiFiguren,
-                zuege);
+        rookMoves.addMoveCandidates(d3, whiteRookCapturesTwoPieces,
+                moves);
 
-        Assert.assertEquals(10, zuege.size());
-        for (Move zug : zuege) {
-            Assert.assertEquals(d3, zug.getFrom());
+        Assert.assertEquals(10, moves.size());
+        for (Move move : moves) {
+            Assert.assertEquals(d3, move.getFrom());
         }
 
-        Move schwarzeDameSchlagen = new Move(TURM_WEISS, d3, d7, true);
-        Move schwarzenLaeuferSchlagen = new Move(TURM_WEISS, d3, g3, true);
+        Move captureBlackQueen = new Move(WHITE_ROOK, d3, d7, true);
+        Move captureBlackBishop = new Move(WHITE_ROOK, d3, g3, true);
 
-        Assert.assertTrue(schwarzeDameSchlagen.toString(),
-                zuege.contains(schwarzeDameSchlagen));
-        Assert.assertTrue(schwarzenLaeuferSchlagen.toString(),
-                zuege.contains(schwarzenLaeuferSchlagen));
+        Assert.assertTrue(captureBlackQueen.toString(),
+                moves.contains(captureBlackQueen));
+        Assert.assertTrue(captureBlackBishop.toString(),
+                moves.contains(captureBlackBishop));
 
     }
 

@@ -51,20 +51,20 @@ public class PolyglotOpeningBookTest {
         PolyglotOpeningBook book = new PolyglotOpeningBook(is);
 
         // 1. e2-e4
-        Position stellung = new Position();
-        Move move = book.lookUpMove(stellung);
+        Position position = new Position();
+        Move move = book.lookUpMove(position);
         Assert.assertEquals("e2", move.getFrom().toString());
         Assert.assertEquals("e4", move.getTo().toString());
 
         // 1. ... e7-e5
-        stellung = stellung.performMove(move);
-        move = book.lookUpMove(stellung);
+        position = position.performMove(move);
+        move = book.lookUpMove(position);
         Assert.assertEquals("e7", move.getFrom().toString());
         Assert.assertEquals("e5", move.getTo().toString());
 
         // 2. S g1-f3
-        stellung = stellung.performMove(move);
-        move = book.lookUpMove(stellung);
+        position = position.performMove(move);
+        move = book.lookUpMove(position);
         Assert.assertEquals("g1", move.getFrom().toString());
         Assert.assertEquals("f3", move.getTo().toString());
     }

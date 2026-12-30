@@ -37,17 +37,17 @@ public class XBoardTest {
      * nachdem das xboard-Protocol steht.
      */
     @Test
-    public void sofortVerlassen() {
+    public void quitImmediately() {
 
-        String eingegeben = "xboard\nprotover 2\nquit\n";
+        String entered = "xboard\nprotover 2\nquit\n";
 
         XBoard xBoard = new XBoard();
         xBoard.setOutput(new StringWriter());
         xBoard.setEngine(new MockEngine());
         xBoard.setChessRules(null);
 
-        Reader eingabe = new StringReader(eingegeben);
-        xBoard.setInput(eingabe);
+        Reader input = new StringReader(entered);
+        xBoard.setInput(input);
 
         xBoard.play();
     }
@@ -56,63 +56,63 @@ public class XBoardTest {
      * Eingabe eines unbekannten Befehls.
      */
     @Test
-    public void unsinnEingeben() {
+    public void enterNonsense() {
         XBoard xBoard = new XBoard();
 
         xBoard.setEngine(new MockEngine());
         xBoard.setChessRules(null);
 
         String s = "Quak\nquit\n";
-        Reader eingabe = new StringReader(s);
-        xBoard.setInput(eingabe);
+        Reader input = new StringReader(s);
+        xBoard.setInput(input);
 
-        Writer ausgabe = new StringWriter();
-        xBoard.setOutput(ausgabe);
+        Writer output = new StringWriter();
+        xBoard.setOutput(output);
 
         xBoard.play();
 
-        Assert.assertTrue(ausgabe.toString().contains("Quak"));
+        Assert.assertTrue(output.toString().contains("Quak"));
     }
 
     /**
      * Weiss versucht den Turm auf a1 nach vorn zu performMove.
      */
     @Test
-    public void ungueltigerZug() {
+    public void invalidMove() {
 
         XBoard xBoard = new XBoard();
 
-        Reader eingabe = new StringReader("xboard\nprotover 2\nnew\na1a2\nquit\n");
-        Writer ausgabe = new StringWriter();
+        Reader input = new StringReader("xboard\nprotover 2\nnew\na1a2\nquit\n");
+        Writer output = new StringWriter();
 
-        xBoard.setInput(eingabe);
-        xBoard.setOutput(ausgabe);
+        xBoard.setInput(input);
+        xBoard.setOutput(output);
 
         ChessRules chessRules = new DefaultChessRules();
         xBoard.setChessRules(chessRules);
         xBoard.setEngine(new MockEngine());
 
         xBoard.play();
-        Assert.assertTrue(ausgabe.toString().contains("Illegal move"));
+        Assert.assertTrue(output.toString().contains("Illegal move"));
     }
 
     /**
      * Weiss zieht e2-e4, Engine antwortet mit e7-e5.
      */
     @Test
-    public void gueltigerZug() {
+    public void validMove() {
 
-        Piece weisserBauer = new Piece(PieceType.PAWN, Colour.WHITE);
-        Move e2e4 = new Move(weisserBauer, Squares.e2, Squares.e4);
-        Move e7e5 = new Move(weisserBauer, Squares.e7, Squares.e5);
+        Piece whitePawn = new Piece(PieceType.PAWN, Colour.WHITE);
+        Move e2e4 = new Move(whitePawn, Squares.e2, Squares.e4);
+        Move e7e5 = new Move(whitePawn, Squares.e7, Squares.e5);
 
         XBoard xBoard = new XBoard();
 
-        Reader eingabe = new StringReader("xboard\nprotover 2\nnew\ne2e4\nquit\n");
-        Writer ausgabe = new StringWriter();
+        Reader input = new StringReader("xboard\nprotover 2\nnew\ne2e4\nquit\n");
+        Writer output = new StringWriter();
 
-        xBoard.setInput(eingabe);
-        xBoard.setOutput(ausgabe);
+        xBoard.setInput(input);
+        xBoard.setOutput(output);
 
         ChessRules chessRules = new DefaultChessRules();
         xBoard.setChessRules(chessRules);
@@ -124,6 +124,6 @@ public class XBoardTest {
         xBoard.setEngine(engine);
 
         xBoard.play();
-        Assert.assertTrue(ausgabe.toString().contains("move e7e5"));
+        Assert.assertTrue(output.toString().contains("move e7e5"));
     }
 }
