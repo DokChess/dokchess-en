@@ -22,6 +22,7 @@ import org.dokchess.domain.Move;
 import org.dokchess.domain.Position;
 import org.dokchess.engine.eval.StandardMaterialEvaluation;
 import org.dokchess.engine.search.MinimaxParallelSearch;
+import org.dokchess.engine.search.Search;
 import org.dokchess.opening.OpeningLibrary;
 import org.dokchess.rules.ChessRules;
 import rx.Observable;
@@ -41,6 +42,8 @@ public class DefaultEngine implements Engine {
 
     private DetermineMove movePipeline;
 
+    private final Search search;
+
     public DefaultEngine(ChessRules chessRules) {
         this(chessRules, null);
     }
@@ -54,6 +57,8 @@ public class DefaultEngine implements Engine {
         minimax.setDepth(4);
         minimax.setChessRules(chessRules);
         minimax.setEvaluation(new StandardMaterialEvaluation());
+
+        this.search = minimax;
 
         FromSearch fromSearch = new FromSearch(minimax);
 
@@ -87,5 +92,6 @@ public class DefaultEngine implements Engine {
     @Override
     public void close() {
         movePipeline.cancelCurrentSearch();
+        search.close();
     }
 }

@@ -29,6 +29,7 @@ import rx.Observable;
 
 import java.io.IOException;
 import java.io.InputStream;
+import java.util.concurrent.RejectedExecutionException;
 
 /**
  * Einfache Tests, eher Richtung Smoke-Test ...
@@ -66,5 +67,17 @@ public class DefaultEngineTest {
         Assert.assertNotNull(observable);
     }
 
+    /**
+     * A thread pool which is still running after close() keeps the application from exiting.
+     */
+    @Test(expected = RejectedExecutionException.class)
+    public void closeShutsDownSearchThreadPool() {
 
+        DefaultEngine engine = new DefaultEngine(new DefaultChessRules());
+        engine.determineYourMove();
+
+        engine.close();
+
+        engine.determineYourMove();
+    }
 }
