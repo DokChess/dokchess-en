@@ -47,7 +47,9 @@ public class MoveParser {
             PieceType promotionPieceType = null;
             Piece piece = position.getPiece(from);
 
-            if (position.getPiece(to) != null) {
+            boolean enPassant = piece != null && piece.getType() == PieceType.PAWN
+                    && to.equals(position.getEnPassantSquare());
+            if (position.getPiece(to) != null || enPassant) {
                 capture = true;
             }
 

@@ -79,6 +79,20 @@ public class MoveParserTest {
     }
 
     @Test
+    public void enPassantFromXboard() {
+
+        MoveParser parser = new MoveParser();
+        Position position = new Position();
+        for (String input : new String[]{"e2e4", "a7a6", "e4e5", "d7d5"}) {
+            position = position.performMove(parser.fromXboard(input, position));
+        }
+
+        Move move = parser.fromXboard("e5d6", position);
+
+        assertEquals(new Move(WHITE_PAWN, Squares.e5, Squares.d6, true), move);
+    }
+
+    @Test
     public void castlingToXboard() {
         MoveParser parser = new MoveParser();
         Move kingsideCastle = new Move(WHITE_KING, Squares.e1, Squares.g1);
