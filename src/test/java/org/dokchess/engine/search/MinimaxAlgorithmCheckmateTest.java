@@ -54,4 +54,21 @@ public class MinimaxAlgorithmCheckmateTest {
 
         Assert.assertEquals("Q h5xf7", move.toString());
     }
+
+    /**
+     * White must not capture the knight on a4, otherwise Black mates in two:
+     * 1. Qxa4 Qe1+ 2. Rxe1 Rxe1#. The mate occurs on the fourth half-move,
+     * which is exactly the maximum search depth configured for this test.
+     */
+    @Test
+    public void avoidsMateAtMaximumDepth() {
+
+        algorithm.setDepth(4);
+
+        Position position = new Position(
+                "4r1k1/4qppp/8/8/n7/8/5PPP/Q2R2K1 w - - 0 1");
+        Move move = algorithm.determineBestMove(position);
+
+        Assert.assertNotEquals("Q a1xa4", move.toString());
+    }
 }

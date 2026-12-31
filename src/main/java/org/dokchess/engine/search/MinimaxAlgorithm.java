@@ -28,7 +28,8 @@ import java.util.Collection;
 
 /**
  * Depth-limited minimax over legal moves, using a pluggable {@link Evaluation}
- * at the leaf nodes. Checkmate and stalemate are handled explicitly.
+ * at the leaf nodes. Checkmate is detected at every depth including the leaves,
+ * stalemate only above the maximum search depth.
  */
 public class MinimaxAlgorithm {
 
@@ -114,6 +115,12 @@ public class MinimaxAlgorithm {
                                             Colour rootPlayerColour) {
 
         if (currentDepth == depth) {
+            // Move generation is expensive, so look for mate only when in check.
+            // Stalemate is deliberately not detected at this depth.
+            if (chessRules.isCheck(position, position.getToMove())
+                    && chessRules.getLegalMoves(position).isEmpty()) {
+                return checkmateScore(position, currentDepth, rootPlayerColour);
+            }
             return evaluation.evaluatePosition(position, rootPlayerColour);
         }
         Collection<Move> legalMoves = chessRules.getLegalMoves(position);
@@ -125,12 +132,7 @@ public class MinimaxAlgorithm {
                 return Evaluation.BALANCED;
             }
 
-            // Checkmate — include depth so shorter mates score higher
-            if (position.getToMove() == rootPlayerColour) {
-                return -(CHECKMATE_SCORE - currentDepth);
-            }
-            return CHECKMATE_SCORE - currentDepth;
-
+            return checkmateScore(position, currentDepth, rootPlayerColour);
         }
         if (currentDepth % 2 == 0) {
             // Max layer
@@ -156,6 +158,18 @@ public class MinimaxAlgorithm {
             }
         }
         return min;
+    }
+
+    /**
+     * Score for a position in which the side to move is checkmated. The depth
+     * is included so that shorter mates score higher.
+     */
+    private int checkmateScore(Position position, int currentDepth,
+                               Colour rootPlayerColour) {
+        if (position.getToMove() == rootPlayerColour) {
+            return -(CHECKMATE_SCORE - currentDepth);
+        }
+        return CHECKMATE_SCORE - currentDepth;
     }
 
 }
