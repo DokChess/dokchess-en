@@ -221,6 +221,7 @@ public final class Position {
             completeCastling(move, newPosition);
         } else {
             adjustCastlingRights(move, newPosition);
+            removeCastlingRightsForCapture(move, newPosition);
         }
 
         newPosition.toMove = this.toMove.otherColour();
@@ -314,6 +315,27 @@ public final class Position {
                         break;
                 }
             }
+        }
+    }
+
+    /**
+     * A move to a corner square removes the corresponding castling right: a rook standing there is captured.
+     */
+    private void removeCastlingRightsForCapture(Move move, Position newPos) {
+        CastlingType lost = null;
+        if (move.getTo().equals(a1)) {
+            lost = WHITE_QUEENSIDE;
+        } else if (move.getTo().equals(h1)) {
+            lost = WHITE_KINGSIDE;
+        } else if (move.getTo().equals(a8)) {
+            lost = BLACK_QUEENSIDE;
+        } else if (move.getTo().equals(h8)) {
+            lost = BLACK_KINGSIDE;
+        }
+
+        if (lost != null && newPos.castlingsAvailable.contains(lost)) {
+            newPos.castlingsAvailable = EnumSet.copyOf(newPos.castlingsAvailable);
+            newPos.castlingsAvailable.remove(lost);
         }
     }
 

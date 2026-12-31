@@ -20,6 +20,7 @@ package org.dokchess.domain;
 
 import org.junit.Test;
 
+import java.util.EnumSet;
 import java.util.List;
 import java.util.Set;
 
@@ -214,5 +215,68 @@ public class PositionTest {
 
         Square whiteSquare = position.findSquareWithKing(WHITE);
         assertNull(whiteSquare);
+    }
+
+    @Test
+    public void capturingRookOnH1RemovesWhiteKingsideRight() {
+        Position pos = new Position("r3k2r/8/8/8/8/8/6b1/R3K2R b KQkq - 0 1");
+
+        Position newPos = pos.performMove(new Move(new Piece(BISHOP, BLACK), g2, h1));
+
+        assertEquals(EnumSet.of(WHITE_QUEENSIDE, BLACK_KINGSIDE, BLACK_QUEENSIDE), newPos.getCastlingsAvailable());
+    }
+
+    @Test
+    public void capturingRookOnA1RemovesWhiteQueensideRight() {
+        Position pos = new Position("r3k2r/8/8/8/8/8/1b6/R3K2R b KQkq - 0 1");
+
+        Position newPos = pos.performMove(new Move(new Piece(BISHOP, BLACK), b2, a1));
+
+        assertEquals(EnumSet.of(WHITE_KINGSIDE, BLACK_KINGSIDE, BLACK_QUEENSIDE), newPos.getCastlingsAvailable());
+    }
+
+    @Test
+    public void capturingRookOnH8RemovesBlackKingsideRight() {
+        Position pos = new Position("r3k2r/6B1/8/8/8/8/8/R3K2R w KQkq - 0 1");
+
+        Position newPos = pos.performMove(new Move(new Piece(BISHOP, WHITE), g7, h8));
+
+        assertEquals(EnumSet.of(WHITE_KINGSIDE, WHITE_QUEENSIDE, BLACK_QUEENSIDE), newPos.getCastlingsAvailable());
+    }
+
+    @Test
+    public void capturingRookOnA8RemovesBlackQueensideRight() {
+        Position pos = new Position("r3k2r/1B6/8/8/8/8/8/R3K2R w KQkq - 0 1");
+
+        Position newPos = pos.performMove(new Move(new Piece(BISHOP, WHITE), b7, a8));
+
+        assertEquals(EnumSet.of(WHITE_KINGSIDE, WHITE_QUEENSIDE, BLACK_KINGSIDE), newPos.getCastlingsAvailable());
+    }
+
+    @Test
+    public void rookCapturingRookRemovesBothRights() {
+        Position pos = new Position("r3k2r/8/8/8/8/8/8/R3K2R w KQkq - 0 1");
+
+        Position newPos = pos.performMove(new Move(WHITE_ROOK, h1, h8));
+
+        assertEquals(EnumSet.of(WHITE_QUEENSIDE, BLACK_QUEENSIDE), newPos.getCastlingsAvailable());
+    }
+
+    @Test
+    public void kingCapturingRookRemovesRight() {
+        Position pos = new Position("8/8/8/8/8/8/6k1/4K2R b K - 0 1");
+
+        Position newPos = pos.performMove(new Move(new Piece(KING, BLACK), g2, h1));
+
+        assertEquals(EnumSet.noneOf(CastlingType.class), newPos.getCastlingsAvailable());
+    }
+
+    @Test
+    public void promotionCapturingRookRemovesRight() {
+        Position pos = new Position("4k2r/6P1/8/8/8/8/8/4K3 w k - 0 1");
+
+        Position newPos = pos.performMove(new Move(WHITE_PAWN, g7, h8, QUEEN));
+
+        assertEquals(EnumSet.noneOf(CastlingType.class), newPos.getCastlingsAvailable());
     }
 }

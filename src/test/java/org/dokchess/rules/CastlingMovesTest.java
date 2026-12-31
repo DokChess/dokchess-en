@@ -144,4 +144,43 @@ public class CastlingMovesTest {
         Assert.assertEquals(0, moves.size());
     }
 
+    @Test
+    public void noCastlingWithoutRooksForWhite() {
+        Position position = new Position("r3k2r/8/8/8/8/8/8/4K3 w KQ - 0 1");
+        CastlingMoves castlingMoves = new CastlingMoves();
+        List<Move> moves = new ArrayList<Move>();
+
+        castlingMoves.addMoveCandidates(e1, position, moves);
+        Assert.assertEquals(0, moves.size());
+    }
+
+    @Test
+    public void noCastlingWithoutRooksForBlack() {
+        Position position = new Position("4k3/8/8/8/8/8/8/R3K2R b kq - 0 1");
+        CastlingMoves castlingMoves = new CastlingMoves();
+        List<Move> moves = new ArrayList<Move>();
+
+        castlingMoves.addMoveCandidates(e8, position, moves);
+        Assert.assertEquals(0, moves.size());
+    }
+
+    @Test
+    public void noCastlingWithBishopInTheCornerForWhite() {
+        Position position = new Position("4k3/8/8/8/8/8/8/4K2b w K - 0 1");
+        CastlingMoves castlingMoves = new CastlingMoves();
+        List<Move> moves = new ArrayList<Move>();
+
+        castlingMoves.addMoveCandidates(e1, position, moves);
+        Assert.assertEquals(0, moves.size());
+    }
+
+    @Test
+    public void noCastlingWithBishopInTheCornerForBlack() {
+        Position position = new Position("4k2B/8/8/8/8/8/8/4K3 b k - 0 1");
+        CastlingMoves castlingMoves = new CastlingMoves();
+        List<Move> moves = new ArrayList<Move>();
+
+        castlingMoves.addMoveCandidates(e8, position, moves);
+        Assert.assertEquals(0, moves.size());
+    }
 }

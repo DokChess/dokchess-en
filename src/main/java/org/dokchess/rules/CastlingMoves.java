@@ -25,12 +25,14 @@ import java.util.List;
 import static org.dokchess.domain.Squares.*;
 
 /**
- * Castling: king moves generated when rooks and king have not moved and path is clear and safe.
+ * Castling: king moves generated when the right is available, the rook is in its corner and the path is clear and safe.
  */
 class CastlingMoves extends Movement {
 
     private static final Piece WHITE_KING = new Piece(PieceType.KING, Colour.WHITE);
     private static final Piece BLACK_KING = new Piece(PieceType.KING, Colour.BLACK);
+    private static final Piece WHITE_ROOK = new Piece(PieceType.ROOK, Colour.WHITE);
+    private static final Piece BLACK_ROOK = new Piece(PieceType.ROOK, Colour.BLACK);
 
     @Override
     public void addMoveCandidates(Square from, Position position,
@@ -39,7 +41,8 @@ class CastlingMoves extends Movement {
         switch (position.getToMove()) {
             case WHITE:
                 if (position.getCastlingsAvailable().contains(CastlingType.WHITE_KINGSIDE)) {
-                    if (areAllSquaresEmpty(position, f1, g1)
+                    if (WHITE_ROOK.equals(position.getPiece(h1))
+                            && areAllSquaresEmpty(position, f1, g1)
                             && noneOfSquaresAreAttacked(position, Colour.BLACK, e1,
                             f1, g1)) {
                         Move kingsideCastle = new Move(WHITE_KING, e1, g1);
@@ -47,7 +50,8 @@ class CastlingMoves extends Movement {
                     }
                 }
                 if (position.getCastlingsAvailable().contains(CastlingType.WHITE_QUEENSIDE)) {
-                    if (areAllSquaresEmpty(position, b1, c1, d1)
+                    if (WHITE_ROOK.equals(position.getPiece(a1))
+                            && areAllSquaresEmpty(position, b1, c1, d1)
                             && noneOfSquaresAreAttacked(position, Colour.BLACK, e1,
                             d1, c1)) {
                         Move queensideCastle = new Move(WHITE_KING, e1, c1);
@@ -58,7 +62,8 @@ class CastlingMoves extends Movement {
 
             case BLACK:
                 if (position.getCastlingsAvailable().contains(CastlingType.BLACK_KINGSIDE)) {
-                    if (areAllSquaresEmpty(position, f8, g8)
+                    if (BLACK_ROOK.equals(position.getPiece(h8))
+                            && areAllSquaresEmpty(position, f8, g8)
                             && noneOfSquaresAreAttacked(position, Colour.WHITE, e8, f8,
                             g8)) {
                         Move kingsideCastle = new Move(BLACK_KING, e8, g8);
@@ -66,7 +71,8 @@ class CastlingMoves extends Movement {
                     }
                 }
                 if (position.getCastlingsAvailable().contains(CastlingType.BLACK_QUEENSIDE)) {
-                    if (areAllSquaresEmpty(position, b8, c8, d8)
+                    if (BLACK_ROOK.equals(position.getPiece(a8))
+                            && areAllSquaresEmpty(position, b8, c8, d8)
                             && noneOfSquaresAreAttacked(position, Colour.WHITE, e8, d8,
                             c8)) {
                         Move queensideCastle = new Move(BLACK_KING, e8, c8);
