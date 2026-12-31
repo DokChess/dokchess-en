@@ -203,6 +203,11 @@ public final class Position {
             newPosition.setPiece(move.getTo(), move.getPiece());
         }
 
+        // en passant capture: the captured pawn is beside the start square, not on the target square
+        if (move.isPawnMove() && move.getTo().equals(enPassantSquare)) {
+            newPosition.setPiece(move.getFrom().getRank(), move.getTo().getFile(), null);
+        }
+
         // en passant target square (if any)
         if (move.isPawnAdvancesTwo()) {
             int delta = move.getPiece().is(WHITE) ? -1 : +1;

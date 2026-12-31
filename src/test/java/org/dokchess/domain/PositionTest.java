@@ -35,6 +35,8 @@ public class PositionTest {
 
     private static final Piece WHITE_PAWN = new Piece(PAWN,
             WHITE);
+    private static final Piece BLACK_PAWN = new Piece(PAWN,
+            BLACK);
     private static final Piece WHITE_QUEEN = new Piece(QUEEN,
             WHITE);
     private static final Piece WHITE_KING = new Piece(KING,
@@ -84,6 +86,42 @@ public class PositionTest {
 
         assertNull(newPos.getPiece(b7));
         assertEquals(WHITE_QUEEN, newPos.getPiece(b8));
+    }
+
+    /**
+     * White captures en passant; the black pawn beside the start square disappears.
+     */
+    @Test
+    public void whiteCapturesEnPassant() {
+        Position pos = new Position("4k3/8/8/3pP3/8/8/8/4K3 w - d6 0 1");
+
+        Move move = new Move(WHITE_PAWN, e5, d6, true);
+        Position newPos = pos.performMove(move);
+
+        assertNull(newPos.getPiece(e5));
+        assertNull(newPos.getPiece(d5));
+        assertEquals(WHITE_PAWN, newPos.getPiece(d6));
+
+        // the original position is unchanged
+        assertEquals(BLACK_PAWN, pos.getPiece(d5));
+    }
+
+    /**
+     * Black captures en passant; the white pawn beside the start square disappears.
+     */
+    @Test
+    public void blackCapturesEnPassant() {
+        Position pos = new Position("4k3/8/8/8/3Pp3/8/8/4K3 b - d3 0 1");
+
+        Move move = new Move(BLACK_PAWN, e4, d3, true);
+        Position newPos = pos.performMove(move);
+
+        assertNull(newPos.getPiece(e4));
+        assertNull(newPos.getPiece(d4));
+        assertEquals(BLACK_PAWN, newPos.getPiece(d3));
+
+        // the original position is unchanged
+        assertEquals(WHITE_PAWN, pos.getPiece(d4));
     }
 
     /**
